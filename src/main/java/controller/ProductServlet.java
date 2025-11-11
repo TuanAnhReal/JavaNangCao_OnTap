@@ -7,7 +7,6 @@ package controller;
 import dao.ChuDeDAO;
 import dao.SachDAO;
 import java.io.IOException;
-import java.io.PrintWriter;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -42,6 +41,7 @@ public class ProductServlet extends HttpServlet {
         request.setAttribute("dsChuDe", cDAO.getAll());
         request.setAttribute("dsSach", sDAO.laySachTheoCD(macd));
         request.getRequestDispatcher("product.jsp").forward(request, response);
+       
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

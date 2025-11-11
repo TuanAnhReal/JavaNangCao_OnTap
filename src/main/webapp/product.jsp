@@ -3,6 +3,7 @@
     Created on : Sep 15, 2023, 8:14:39 AM
     Author     : KHOACNTT
 --%>
+<%@page import="java.text.DecimalFormat"%>
 <%@page import="java.util.ArrayList"%>
 <%@page import="model.Sach"%>
 <%@page import="model.Sach"%>
@@ -22,15 +23,16 @@
 
 <div class="container" id="main-content">
     <div class="row">
-        <div class="col-sm-3">
+        <div class="col-sm-2">
             <jsp:include page="shared/left.jsp" />             
         </div>
-        <div class="col-sm-9">          
-                <div class="row">       
+        <div class="col-sm-10">          
+             <div class="row">       
                     <div class="col-sm-12">
                         <div class="row">                       
-                 <%
+                <%
                     ArrayList<Sach> dsSach =(ArrayList<Sach>)request.getAttribute("dsSach");
+                    DecimalFormat fmt = new DecimalFormat("#,##0 vnđ");
                     for(Sach s: dsSach)
                     {
                 %>
@@ -45,7 +47,7 @@
                         <div class="card-footer">
                             <div class="row">
                                 <div class="col">
-                                    <p class="btn btn-danger btn-block"><%=s.getDongia() %></p>
+                                    <p class="btn btn-danger btn-block"><%= fmt.format(s.getDongia()) %></p>
                                 </div>
                                 <div class="col text-end">
                                     <a href="#" class="btn btn-success btn-block">Add to cart</a>
@@ -59,12 +61,10 @@
                %>
                         </div>                       
                     </div>
-
                 </div>              
         </div>
 
     </div>
-</div>    
 
 </div><!-- /.container -->
 <!--nhung noi dung footer.jsp-->
