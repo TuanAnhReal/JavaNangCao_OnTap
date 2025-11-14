@@ -17,46 +17,13 @@
     </div>
 </section>
 
-<div class="container" id="main-content">
-    <h3>Cách 1</h2>
-    <div class="row">       
-        <div class="col-sm-12">
-            <div class="row">   
-                <%
-                    ArrayList<Sach> dsSach =(ArrayList<Sach>)request.getAttribute("dsSach");
-                    for(Sach s: dsSach)
-                    {
-                %>
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card mb-2">
-                        <div class="card-header">
-                            <%=s.getTensach() %>
-                        </div>
-                        <div class="card-body">
-                            <img class="card-img" src="assets/images/products/<%=s.getHinh() %>" alt="Card image cap">                         
-                        </div>
-                        <div class="card-footer">
-                            <div class="row">
-                                <div class="col">
-                                    <p class="btn btn-danger btn-block"><%=s.getDongia() %></p>
-                                </div>
-                                <div class="col text-end">
-                                    <a href="#" class="btn btn-success btn-block">Add to cart</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>              
-                </div>
-               <%
-                   }
-               %>
-            </div>                       
+<div class="container" id="main-content">      
+     <div class="row"> 
+        <!--chủ đề tại đây-->
+         <div class="col-sm-2">
+            <jsp:include page="shared/left.jsp" />             
         </div>
-    </div>
-   
-    <h3>Cách 2</h2>       
-     <div class="row">       
-        <div class="col-sm-12">
+        <div class="col-sm-10">
             <div class="row">   
               <c:forEach var="s" items="${dsSach}">
                 <div class="col-12 col-md-6 col-lg-4">

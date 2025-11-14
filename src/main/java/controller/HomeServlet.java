@@ -4,6 +4,7 @@
  */
 package controller;
 
+import dao.ChuDeDAO;
 import dao.SachDAO;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -33,8 +34,10 @@ public class HomeServlet extends HttpServlet {
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         
-        SachDAO sDAO = new SachDAO();        
+        SachDAO sDAO = new SachDAO(); 
+        ChuDeDAO cdDAO = new ChuDeDAO();
         //gui du lieu cho JSP
+        request.setAttribute("dsChuDe", cdDAO.getAll());
         request.setAttribute("dsSach", sDAO.getTop6());        
         request.getRequestDispatcher("home.jsp").forward(request, response);
     }
